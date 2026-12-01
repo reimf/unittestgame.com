@@ -21,8 +21,6 @@
 
   --nav-height: 3.5rem;
 
-  --accent-left: light-dark(#606, #b3b);
-  --accent-right: #f3c;
   --button-background-left: #1d6f62;
   --button-background-right: #25816c;
   --button-border: #63d8b0;
@@ -58,8 +56,6 @@
   --home-border-soft: light-dark(#ddd6e2, rgb(142 168 255 / 18%));
   --home-muted: light-dark(#625a6c, #a9bad0);
   --home-text: light-dark(#211d28, #edf5ff);
-  --heading-foreground-green: light-dark(#063, #6c3);
-  --heading-foreground-purple: light-dark(#606, #d8f);
   --level-locked-background-left: light-dark(#ddd, #223);
   --level-locked-background-right: light-dark(#fff, #334);
   --level-locked-foreground: light-dark(#666, #aab);
@@ -72,7 +68,6 @@
   --message-foreground: light-dark(#333, #fff);
   --message-human-background: light-dark(#fff8df, #30291a);
   --messages-background: light-dark(#fbfaff, #152136);
-  --panel-background-xtra: #fc6;
   --panel-body-background: light-dark(#fff, #223);
   --unittest-new-background-left: light-dark(#ddf, #325);
   --unittest-new-background-right: light-dark(#eef, #224);
@@ -85,10 +80,8 @@
     var(--home-background);
   --code-general-background-gradient: linear-gradient(135deg, var(--code-general-background-left), var(--code-general-background-right));
   --panel-heading-gradient: linear-gradient(90deg, light-dark(#ebfaf3, #123a33), light-dark(#f1f4fe, #1e2a4d));
-  --cta-band-background-gradient: linear-gradient(135deg, color-mix(in srgb, var(--accent-left) 15%, transparent), color-mix(in srgb, var(--accent-right) 5%, transparent));
   --level-locked-background-gradient: linear-gradient(135deg, var(--level-locked-background-left), var(--level-locked-background-right));
   --level-unlocked-background-gradient: linear-gradient(135deg, var(--level-unlocked-background-left), var(--level-unlocked-background-right));
-  --panel-background-text-gradient: linear-gradient(120deg, var(--accent-left), var(--accent-right), var(--panel-background-xtra));
   --unittest-new-background-gradient: linear-gradient(135deg, var(--unittest-new-background-left), var(--unittest-new-background-right));
 }
 
