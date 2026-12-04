@@ -352,6 +352,8 @@ details {
       display: flow-root;
       margin: 0.75rem;
       overflow: hidden;
+      /* A word longer than a narrow bubble wraps instead of being cut off. */
+      overflow-wrap: break-word;
       padding: 0 0.75rem;
 
       code, ol, p {
