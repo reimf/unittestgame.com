@@ -6,7 +6,7 @@ test.describe('welcome', () => {
     })
 
     test('has title', async ({ page }) => {
-        await expect(page).toHaveTitle('UnitTestGame.com: Play')
+        await expect(page).toHaveTitle('UnitTestGame: Play')
     })
 
     test('has welcome message', async ({ page }) => {
