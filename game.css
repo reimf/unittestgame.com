@@ -143,12 +143,17 @@ p {
       background-color: var(--panel-body-background);
       border-radius: 0.5rem;
       color: var(--general-text);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
       margin: 0.75rem;
+      padding: 0 0.75rem 0.75rem;
 
       header {
         background: var(--panel-heading-gradient);
         border-radius: 0.5rem 0.5rem 0 0;
         color: var(--general-text);
+        margin-inline: -0.75rem;
         padding: 0.5rem 0.75rem;
 
         h2 {
@@ -156,93 +161,85 @@ p {
         }
       }
 
-      >div {
+      img {
+        float: right;
+        height: 3rem;
+        margin: 0 0 0 0.75rem;
+        width: 3rem;
+      }
+
+      ol {
+        li {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: pre;
+        }
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .level-board {
         display: flex;
         flex-direction: column;
-        gap: 0.75rem;
-        margin: 0.75rem;
-        padding-bottom: 0.75rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
 
-        img {
-          float: right;
-          height: 3rem;
-          margin: 0 0 0 0.75rem;
-          width: 3rem;
-        }
-
-        ol {
-          li {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: pre;
-          }
-        }
-
-        p {
-          margin: 0;
-        }
-
-        .level-board {
+        li {
           display: flex;
-          flex-direction: column;
-          flex-wrap: wrap;
-          gap: 0.5rem;
+          gap: 0.75rem;
+          white-space: nowrap;
 
-          li {
+          &.unlocked .level-info {
+            background: var(--level-unlocked-background-gradient);
+            color: var(--level-unlocked-foreground);
+          }
+
+          &.locked .level-info {
+            background: var(--level-locked-background-gradient);
+            color: var(--level-locked-foreground);
+          }
+
+          /* A flex row centers the emoji and the name vertically, which inline alignment does not. */
+          .level-info {
+            align-items: center;
+            border-radius: var(--button-border-radius);
             display: flex;
-            gap: 0.75rem;
-            white-space: nowrap;
+            flex: 1;
+            gap: 0.5rem;
+            min-width: 0;
+            padding: 0.5rem 1rem;
 
-            &.unlocked .level-info {
-              background: var(--level-unlocked-background-gradient);
-              color: var(--level-unlocked-foreground);
-            }
-
-            &.locked .level-info {
-              background: var(--level-locked-background-gradient);
-              color: var(--level-locked-foreground);
-            }
-
-            /* A flex row centers the emoji and the name vertically, which inline alignment does not. */
-            .level-info {
-              align-items: center;
-              border-radius: var(--button-border-radius);
-              display: flex;
-              flex: 1;
-              gap: 0.5rem;
-              min-width: 0;
-              padding: 0.5rem 1rem;
-
-              span:first-child {
-                flex-shrink: 0;
-                font-size: 1.5rem;
-                line-height: 1;
-              }
-
-              span:last-child {
-                overflow: hidden;
-                text-overflow: ellipsis;
-              }
-            }
-
-            button.level-action {
-              align-items: center;
-              align-self: center;
-              display: flex;
-              justify-content: center;
+            span:first-child {
               flex-shrink: 0;
-              margin: 0;
-              padding: 0 0.5rem;
-              width: 6.5rem;
+              font-size: 1.5rem;
+              line-height: 1;
+            }
 
-              &:disabled {
-                background: none;
-                border: none;
-                box-shadow: none;
-                color: var(--level-locked-foreground);
-                opacity: 0.5;
-                pointer-events: none;
-              }
+            span:last-child {
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+          }
+
+          button.level-action {
+            align-items: center;
+            align-self: center;
+            display: flex;
+            justify-content: center;
+            flex-shrink: 0;
+            margin: 0;
+            padding: 0 0.5rem;
+            width: 6.5rem;
+
+            &:disabled {
+              background: none;
+              border: none;
+              box-shadow: none;
+              color: var(--level-locked-foreground);
+              opacity: 0.5;
+              pointer-events: none;
             }
           }
         }

@@ -1,11 +1,11 @@
-import { MessageButton, Div, Html, Header, Heading2, Paragraph } from './html.js'
+import { MessageButton, Html, Header, Heading2, Paragraph } from './html.js'
 import type { ConversationText } from './conversation-language-base.js'
 
 abstract class Frame extends Html {
     protected constructor(tagName: string, elements: readonly (Html|ConversationText)[]) {
         super(tagName)
         const children = elements.map(element => element instanceof Html ? element : new Paragraph().appendMarkdown(element))
-        this.appendChild(new Div().appendChildren(children))
+        this.appendChildren(children)
     }
 
     protected existingElement(): HTMLElement|null {
@@ -60,8 +60,7 @@ export abstract class Message extends Frame {
 
     public static addToLast(elements: Html[]): void {
         const lastMessage = Message.getMessagesElement().lastElementChild!
-        const lastDiv = lastMessage.querySelector('div')!
-        elements.forEach(element => lastDiv.appendChild(element.getElement()))
+        elements.forEach(element => lastMessage.appendChild(element.getElement()))
     }
 
     public show(extra: () => void=() => {}): void {

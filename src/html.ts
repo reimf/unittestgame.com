@@ -100,7 +100,7 @@ export abstract class Html extends Content {
         const textNode = document.createTextNode(text + '.')
         const paragraph = document.createElement('p')
         paragraph.appendChild(textNode)
-        message.querySelector('div')?.replaceChildren(paragraph)
+        message.replaceChildren(paragraph)
         this.callDelayed(() => message.classList.add('reveal'))
     }
 }

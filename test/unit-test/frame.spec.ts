@@ -12,9 +12,7 @@ test.describe('class Frame', () => {
         expect(panel.getElement().outerHTML).toBe(
             '<section id="current-level">' +
                 '<header><h2>Current Level</h2></header>' +
-                '<div>' +
-                    '<p>Level 1</p>' +
-                '</div>' +
+                '<p>Level 1</p>' +
             '</section>'
         )
     })
@@ -23,10 +21,8 @@ test.describe('class Frame', () => {
         const computerMessage = new ComputerMessage([ConversationLanguage.bless('Hello'), ConversationLanguage.bless('World')])
         expect(computerMessage.getElement().outerHTML).toBe(
             '<div class="computer">' +
-                '<div>' +
-                   '<p>Hello</p>' +
-                    '<p>World</p>' +
-                '</div>' +
+                '<p>Hello</p>' +
+                '<p>World</p>' +
             '</div>'
         )
     })
@@ -35,10 +31,8 @@ test.describe('class Frame', () => {
         const humanMessage = new HumanMessage([ConversationLanguage.bless('Hello'), ConversationLanguage.bless('World')])
         expect(humanMessage.getElement().outerHTML).toBe(
             '<div class="human">' +
-                '<div>' +
-                    '<p>Hello</p>' +
-                    '<p>World</p>' +
-                '</div>' +
+                '<p>Hello</p>' +
+                '<p>World</p>' +
             '</div>'
         )
     })
@@ -47,9 +41,7 @@ test.describe('class Frame', () => {
         const questionMessage = new QuestionMessage(ConversationLanguage.bless('Hello'), () => {})
         expect(questionMessage.getElement().outerHTML).toBe(
             '<div class="human">' +
-                '<div>' +
-                   '<button>Hello</button>' +
-                '</div>' +
+                '<button>Hello</button>' +
             '</div>'
         )
     })

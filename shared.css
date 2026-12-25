@@ -287,7 +287,15 @@ details {
   padding-bottom: 1rem;
   scrollbar-width: none;
 
+  /* Each message is a chat bubble, with the avatar of its writer beside its bottom corner. */
   >div {
+    border: 0.1rem solid var(--message-border);
+    border-radius: 1.25rem;
+    color: var(--message-foreground);
+    margin: 0.75rem;
+    /* A word longer than a narrow bubble wraps instead of running out of it. */
+    overflow-wrap: break-word;
+    padding: 0 0.75rem;
     position: relative;
     transform: rotateX(90deg);
 
@@ -298,46 +306,38 @@ details {
       height: 1.5rem;
       width: 1.5rem;
       position: absolute;
-      bottom: 0;
+      bottom: -0.85rem;
     }
 
     &.human {
-      margin-left: 20%;
+      background-color: var(--message-human-background);
+      border-bottom-right-radius: 0;
+      margin-left: calc(20% + 0.75rem);
+      margin-right: 2.5rem;
 
       &:before {
         background-image: url('avatar-human.png');
-        right: 0.5rem;
+        right: -2.1rem;
       }
 
       &.reveal {
         animation: revealHuman 0.25s linear forwards;
       }
-
-      >div {
-        background-color: var(--message-human-background);
-        border-bottom-right-radius: 0;
-        color: var(--message-foreground);
-        margin-right: 2.5rem;
-      }
     }
 
     &.computer {
-      margin-right: 20%;
+      background-color: var(--message-computer-background);
+      border-bottom-left-radius: 0;
+      margin-left: 2.5rem;
+      margin-right: calc(20% + 0.75rem);
 
       &:before {
         background-image: url('avatar-computer.png');
-        left: 0.5rem;
+        left: -2.1rem;
       }
 
       &.reveal {
         animation: revealComputer 0.25s linear forwards;
-      }
-
-      >div {
-        background-color: var(--message-computer-background);
-        border-bottom-left-radius: 0;
-        color: var(--message-foreground);
-        margin-left: 2.5rem;
       }
     }
 
@@ -345,30 +345,18 @@ details {
       display: none;
     }
 
-    >div {
-      border: 0.1rem solid var(--message-border);
-      border-radius: 1.25rem;
-      color: var(--message-foreground);
-      display: flow-root;
-      margin: 0.75rem;
-      overflow: hidden;
-      /* A word longer than a narrow bubble wraps instead of being cut off. */
-      overflow-wrap: break-word;
-      padding: 0 0.75rem;
+    code, ol, p {
+      margin: 0.75rem 0;
+    }
 
-      code, ol, p {
-        margin: 0.75rem 0;
-      }
+    ol {
+      >li {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: pre;
 
-      ol {
-        >li {
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: pre;
-
-          code {
-            margin: 0;
-          }
+        code {
+          margin: 0;
         }
       }
     }
