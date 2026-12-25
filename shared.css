@@ -67,7 +67,7 @@
   --message-computer-background: light-dark(#edf4ee, #142a32);
   --message-foreground: light-dark(#333, #fff);
   --message-human-background: light-dark(#fff8df, #30291a);
-  --messages-background: light-dark(#fbfaff, #152136);
+  --messages-background: light-dark(#fbfaff, #142238);
   --panel-body-background: light-dark(#fff, #223);
   --unittest-new-background-left: light-dark(#ddf, #325);
   --unittest-new-background-right: light-dark(#eef, #224);
@@ -79,7 +79,7 @@
     radial-gradient(circle at 14% 40%, var(--home-background-glow-left), transparent 28rem),
     var(--home-background);
   --code-general-background-gradient: linear-gradient(135deg, var(--code-general-background-left), var(--code-general-background-right));
-  --panel-heading-gradient: linear-gradient(90deg, light-dark(#ebfaf3, #123a33), light-dark(#f1f4fe, #1e2a4d));
+  --panel-heading-gradient: linear-gradient(90deg, light-dark(#ebfaf3, #123a33), light-dark(#edf5ff, #1e2a4d));
   --level-locked-background-gradient: linear-gradient(135deg, var(--level-locked-background-left), var(--level-locked-background-right));
   --level-unlocked-background-gradient: linear-gradient(135deg, var(--level-unlocked-background-left), var(--level-unlocked-background-right));
   --unittest-new-background-gradient: linear-gradient(135deg, var(--unittest-new-background-left), var(--unittest-new-background-right));
